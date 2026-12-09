@@ -62,7 +62,8 @@ const defaultRemoteDir = "/mnt/Pool1/container"
 const usageHeader = `Usage: deploy.go [--host HOST] [--dir REMOTE_DIR] <SIF_FILE> [LINK_FILE]
 
 Deploys a .sif container image to HOST:REMOTE_DIR and points a stable
-symlink at it.
+symlink at it. The upload always overwrites the remote file (rsync
+--ignore-times), even if it already matches in size/mtime.
 
 Arguments:
   SIF_FILE    Path to the local .sif file to upload.
